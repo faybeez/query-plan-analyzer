@@ -1,0 +1,93 @@
+{
+  "node_type": "Sort",
+  "cost": 2698.73,
+  "rows": 125,
+  "children": [
+    {
+      "node_type": "Aggregate",
+      "cost": 2694.06,
+      "rows": 125,
+      "children": [
+        {
+          "node_type": "Hash Join",
+          "cost": 2661.75,
+          "rows": 2460,
+          "condition": "(o.o_custkey = c.c_custkey)",
+          "join_type": "Inner",
+          "children": [
+            {
+              "node_type": "Hash Join",
+              "cost": 2584.52,
+              "rows": 2460,
+              "condition": "(l.l_partkey = p.p_partkey)",
+              "join_type": "Inner",
+              "children": [
+                {
+                  "node_type": "Hash Join",
+                  "cost": 2487.75,
+                  "rows": 2559,
+                  "condition": "(l.l_orderkey = o.o_orderkey)",
+                  "join_type": "Inner",
+                  "children": [
+                    {
+                      "node_type": "Seq Scan",
+                      "relation_name": "lineitem",
+                      "cost": 1928.19,
+                      "rows": 16687,
+                      "condition": "(l.l_shipdate < '1994-01-01'::date)",
+                      "children": []
+                    },
+                    {
+                      "node_type": "Hash",
+                      "cost": 487.0,
+                      "rows": 2300,
+                      "children": [
+                        {
+                          "node_type": "Seq Scan",
+                          "relation_name": "orders",
+                          "cost": 487.0,
+                          "rows": 2300,
+                          "condition": "((o.o_orderdate >= '1993-01-01'::date) AND (o.o_orderdate < '1994-01-01'::date))",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "node_type": "Hash",
+                  "cost": 66.0,
+                  "rows": 1923,
+                  "children": [
+                    {
+                      "node_type": "Seq Scan",
+                      "relation_name": "part",
+                      "cost": 66.0,
+                      "rows": 1923,
+                      "condition": "(p.p_brand <> 'Brand#12'::bpchar)",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node_type": "Hash",
+              "cost": 52.0,
+              "rows": 1500,
+              "children": [
+                {
+                  "node_type": "Seq Scan",
+                  "relation_name": "customer",
+                  "cost": 52.0,
+                  "rows": 1500,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

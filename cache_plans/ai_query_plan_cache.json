@@ -1,0 +1,72 @@
+{
+  "node_type": "Sort",
+  "cost": 152000.0,
+  "rows": 100,
+  "children": [
+    {
+      "node_type": "Aggregate",
+      "cost": 151500.0,
+      "rows": 100,
+      "children": [
+        {
+          "node_type": "Hash Join",
+          "cost": 145000.0,
+          "rows": 450000,
+          "condition": "l.l_partkey = p.p_partkey",
+          "join_type": "Inner",
+          "children": [
+            {
+              "node_type": "Seq Scan",
+              "relation_name": "part",
+              "cost": 6500.0,
+              "rows": 190000,
+              "condition": "p.p_brand <> 'Brand#12'",
+              "children": []
+            },
+            {
+              "node_type": "Hash Join",
+              "cost": 125000.0,
+              "rows": 470000,
+              "condition": "o.o_custkey = c.c_custkey",
+              "join_type": "Inner",
+              "children": [
+                {
+                  "node_type": "Seq Scan",
+                  "relation_name": "customer",
+                  "cost": 4500.0,
+                  "rows": 150000,
+                  "children": []
+                },
+                {
+                  "node_type": "Hash Join",
+                  "cost": 105000.0,
+                  "rows": 470000,
+                  "condition": "l.l_orderkey = o.o_orderkey",
+                  "join_type": "Inner",
+                  "children": [
+                    {
+                      "node_type": "Seq Scan",
+                      "relation_name": "orders",
+                      "cost": 26500.0,
+                      "rows": 225000,
+                      "condition": "o.o_orderdate >= '1993-01-01'::date AND o.o_orderdate < '1994-01-01'::date",
+                      "children": []
+                    },
+                    {
+                      "node_type": "Seq Scan",
+                      "relation_name": "lineitem",
+                      "cost": 60000.0,
+                      "rows": 3100000,
+                      "condition": "l.l_shipdate < '1994-01-01'::date",
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

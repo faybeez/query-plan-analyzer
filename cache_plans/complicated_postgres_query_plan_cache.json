@@ -1,0 +1,139 @@
+{
+  "node_type": "Sort",
+  "cost": 1891.76,
+  "rows": 25,
+  "children": [
+    {
+      "node_type": "Aggregate",
+      "cost": 1891.11,
+      "rows": 25,
+      "children": [
+        {
+          "node_type": "Sort",
+          "cost": 1890.07,
+          "rows": 73,
+          "children": [
+            {
+              "node_type": "Hash Join",
+              "cost": 1887.63,
+              "rows": 73,
+              "condition": "((l.l_suppkey = s.s_suppkey) AND (c.c_nationkey = s.s_nationkey))",
+              "join_type": "Inner",
+              "children": [
+                {
+                  "node_type": "Nested Loop",
+                  "cost": 1872.42,
+                  "rows": 1846,
+                  "join_type": "Inner",
+                  "children": [
+                    {
+                      "node_type": "Hash Join",
+                      "cost": 567.11,
+                      "rows": 460,
+                      "condition": "(o.o_custkey = c.c_custkey)",
+                      "join_type": "Inner",
+                      "children": [
+                        {
+                          "node_type": "Seq Scan",
+                          "relation_name": "orders",
+                          "cost": 487.0,
+                          "rows": 2301,
+                          "condition": "((o.o_orderdate >= '1994-01-01'::date) AND (o.o_orderdate < '1995-01-01 00:00:00'::timestamp without time zone))",
+                          "children": []
+                        },
+                        {
+                          "node_type": "Hash",
+                          "cost": 63.13,
+                          "rows": 300,
+                          "children": [
+                            {
+                              "node_type": "Hash Join",
+                              "cost": 63.13,
+                              "rows": 300,
+                              "condition": "(c.c_nationkey = n.n_nationkey)",
+                              "join_type": "Inner",
+                              "children": [
+                                {
+                                  "node_type": "Seq Scan",
+                                  "relation_name": "customer",
+                                  "cost": 52.0,
+                                  "rows": 1500,
+                                  "children": []
+                                },
+                                {
+                                  "node_type": "Hash",
+                                  "cost": 2.45,
+                                  "rows": 5,
+                                  "children": [
+                                    {
+                                      "node_type": "Hash Join",
+                                      "cost": 2.45,
+                                      "rows": 5,
+                                      "condition": "(n.n_regionkey = r.r_regionkey)",
+                                      "join_type": "Inner",
+                                      "children": [
+                                        {
+                                          "node_type": "Seq Scan",
+                                          "relation_name": "nation",
+                                          "cost": 1.25,
+                                          "rows": 25,
+                                          "children": []
+                                        },
+                                        {
+                                          "node_type": "Hash",
+                                          "cost": 1.06,
+                                          "rows": 1,
+                                          "children": [
+                                            {
+                                              "node_type": "Seq Scan",
+                                              "relation_name": "region",
+                                              "cost": 1.06,
+                                              "rows": 1,
+                                              "condition": "(r.r_name = 'ASIA'::bpchar)",
+                                              "children": []
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "node_type": "Index Scan",
+                      "relation_name": "lineitem",
+                      "cost": 2.8,
+                      "rows": 4,
+                      "condition": "(l.l_orderkey = o.o_orderkey)",
+                      "index_name": "lineitem_pkey",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "node_type": "Hash",
+                  "cost": 4.0,
+                  "rows": 100,
+                  "children": [
+                    {
+                      "node_type": "Seq Scan",
+                      "relation_name": "supplier",
+                      "cost": 4.0,
+                      "rows": 100,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
